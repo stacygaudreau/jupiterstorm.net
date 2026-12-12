@@ -1,0 +1,11 @@
+{{/*
+  square cover/artist image, resized for the 300px cards (600px for hidpi screens)
+  usage: partial "card_img.html" (dict "page" . "match" "images/cover*.*" "alt" "...")
+*/}}
+{{ with .page.Resources.GetMatch .match }}
+    {{ with .Fill "600x600 Center webp q82" }}
+        <img src="{{ .RelPermalink }}" width="600" height="600" alt="{{ $.alt }}" loading="lazy" class="w-full h-full object-cover">
+    {{ end }}
+{{ else }}
+    {{ warnf "no image matching %q found for %s" .match .page.Path }}
+{{ end }}

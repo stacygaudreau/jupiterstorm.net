@@ -17,8 +17,7 @@
                             COMING SOON!
                         </div>
                     {{ end }}
-                    <img {{ with .Resources.GetMatch "images/cover*.*" }} src="{{.RelPermalink}}" {{ end }}  
-                            alt="{{.Title}} album art" srcset="" class="w-full h-full object-cover">
+                    {{ partial "card_img.html" (dict "page" . "match" "images/cover*.*" "alt" (printf "%s album art" .Title)) }}
                 </div> 
             </div>
         </a>

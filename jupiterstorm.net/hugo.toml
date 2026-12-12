@@ -1,6 +1,12 @@
 baseURL = 'https://jupiterstorm.net'
-languageCode = 'en-us'
+locale = 'en-us'
 title = 'Jupiter Storm | Psytrance Musician'
+disableKinds = ['taxonomy', 'term', 'RSS']
+enableRobotsTXT = true
+
+[params]
+  siteName = 'Jupiter Storm'      # used in page titles
+  shareImage = '/img/jupiter-storm.png' # opengraph image
 
 [params.umami]
   enabled = true
@@ -30,3 +36,17 @@ title = 'Jupiter Storm | Psytrance Musician'
     disableWatch = true
     source = 'hugo_stats.json'
     target = 'assets/notwatching/hugo_stats.json'
+
+[security]
+  [security.exec]
+    allow = ['^dart-sass-embedded$', '^go$', '^npx$', '^postcss$', '^tailwindcss$', '^node$']
+
+# releases are only shown in the lists, so don't build (or put in the sitemap)
+# a page for each one, and only publish the resized images that get used
+[[cascade]]
+  [cascade.target]
+    kind = 'page'
+    path = '/releases/**'
+  [cascade.build]
+    render = 'never'
+    publishResources = false

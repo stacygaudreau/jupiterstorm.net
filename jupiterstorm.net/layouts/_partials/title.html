@@ -1,0 +1,8 @@
+{{- if .IsHome -}}
+  {{- return .Site.Title -}}
+{{- end -}}
+{{- $title := .Title -}}
+{{- if eq .Kind "404" -}}
+  {{- $title = "Page Not Found" -}}
+{{- end -}}
+{{- return printf "%s | %s" $title .Site.Params.siteName -}}

@@ -35,8 +35,7 @@
                                         COMING SOON!
                                     </div>
                                 {{ end }}
-                                <img {{ with .Resources.GetMatch "images/cover*.*" }} src="{{.RelPermalink}}" {{ end }}  
-                                        alt="{{.Title}} album art" srcset="" class="w-full h-full object-cover">
+                                {{ partial "card_img.html" (dict "page" . "match" "images/cover*.*" "alt" (printf "%s album art" .Title)) }}
                             </div> 
                         </div>
                     </a>
@@ -44,7 +43,7 @@
                     <section class="flex flex-col text-center md:text-left flex-1 justify-between">
                         <!-- TITLE/ARTIST/DESCRIPTION -->
                         <div class="">
-                            <h2 class="font-heading font-bold text-3xl text-white uppercase">{{ .Params.title }}</h2>
+                            <h2 class="font-heading font-bold text-3xl text-white uppercase">{{ .Title }}</h2>
                             <h3 class="font-body text-2xl text-gray-400 uppercase">{{ .Params.artist }}</h3>
                             <div class="text-gray-300 text-2xl/7 mt-4">
                                 {{ .Content }}

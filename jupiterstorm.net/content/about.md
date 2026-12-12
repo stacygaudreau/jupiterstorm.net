@@ -1,6 +1,8 @@
 ---
-render: false
+build:
+  render: never
 titleText: "About Jupiter Storm"
+description: "Jupiter Storm's melody-driven and cinematic style is bringing a fresh sound to the psytrance genre."
 ---
 
 Jupiter Storm's melody-driven and cinematic style is bringing a fresh sound to the psytrance genre. His music blends the emotional storytelling of progressive trance with the hypnotic energy of psytrance, leaning on a world of detailed, immersive atmospheres which draw listeners in.
