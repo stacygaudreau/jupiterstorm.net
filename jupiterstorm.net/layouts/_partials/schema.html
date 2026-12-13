@@ -1,0 +1,21 @@
+{{- /* structured data: tells google which jupiter storm this is */ -}}
+{{- if .IsHome -}}
+{{- $about := site.GetPage "about.md" -}}
+{{- $image := partial "share_image.html" . -}}
+{{- $id := printf "%s#artist" site.Home.Permalink -}}
+{{- $artist := dict
+  "@type" "MusicGroup"
+  "@id" $id
+  "name" site.Params.siteName
+  "url" site.Home.Permalink
+  "description" ($about.Content | plainify | htmlUnescape | strings.TrimSpace)
+  "disambiguatingDescription" "Trance music artist and producer from Montreal, Canada"
+  "genre" (slice "Trance" "Progressive Trance" "Uplifting Trance")
+  "image" $image.Permalink
+  "foundingLocation" (dict "@type" "Place" "name" "Montreal, Quebec, Canada")
+  "member" (dict "@type" "Person" "name" "Stacy Gaudreau")
+  "sameAs" site.Params.profiles
+-}}
+{{- $website := dict "@type" "WebSite" "name" site.Params.siteName "url" site.Home.Permalink "about" (dict "@id" $id) -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice $artist $website) | jsonify | safeJS }}</script>
+{{- end -}}

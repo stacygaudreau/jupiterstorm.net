@@ -1,12 +1,6 @@
-{{- $p := .Site.Params.umami -}}
-{{- if and hugo.IsProduction $p.enabled $p.src $p.websiteId -}}
-<script
-  defer
-  src="{{ $p.src }}"
-  data-website-id="{{ $p.websiteId }}"
-  {{- with $p.dataDomains }} data-domains="{{ . }}"{{ end -}}
-  {{- if not (isset $p "autoTrack") }}{{ else if eq $p.autoTrack false }} data-auto-track="false"{{ end -}}
-  {{- if $p.outboundLinks }} data-outbound-links="true"{{ end -}}
-  {{- if $p.respectDNT }} data-do-not-track="true"{{ end -}}
-></script>
+{{- /* umami analytics: production builds only, settings are in [params.umami] */ -}}
+{{- with site.Params.umami -}}
+{{- if and hugo.IsProduction .enabled .src .websiteId -}}
+<script defer src="{{ .src }}" data-website-id="{{ .websiteId }}"{{ with .dataDomains }} data-domains="{{ . }}"{{ end }}{{ if .respectDNT }} data-do-not-track="true"{{ end }}></script>
+{{- end -}}
 {{- end -}}

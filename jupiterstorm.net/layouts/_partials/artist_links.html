@@ -1,0 +1,10 @@
+{{- /* a release's artist names. artists listed in [params.saturn6] link to their saturn6 page */ -}}
+{{- range $i, $name := split . "," -}}
+  {{- $name = strings.TrimSpace $name -}}
+  {{- if $i }}, {{ end -}}
+  {{- if in site.Params.saturn6.artists $name -}}
+    <a href="{{ printf site.Params.saturn6.artistUrl (urlize $name) }}" class="hover:text-white hover:underline">{{ $name }}</a>
+  {{- else -}}
+    {{ $name }}
+  {{- end -}}
+{{- end -}}

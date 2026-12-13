@@ -44,7 +44,7 @@
                         <!-- TITLE/ARTIST/DESCRIPTION -->
                         <div class="">
                             <h2 class="font-heading font-bold text-3xl text-white uppercase">{{ .Title }}</h2>
-                            <h3 class="font-body text-2xl text-gray-400 uppercase">{{ .Params.artist }}</h3>
+                            <h3 class="font-body text-2xl text-gray-400 uppercase">{{ partial "artist_links.html" .Params.artist }}</h3>
                             <div class="text-gray-300 text-2xl/7 mt-4">
                                 {{ .Content }}
                             </div>
@@ -63,6 +63,16 @@
                                     <span class="font-bold">Type</span>
                                     <span class="capitalize">{{ .Params.releaseType }}</span>
                                 </div>
+                                {{ with .Params.label }}
+                                    <div class="flex gap-2 items-center">
+                                        <span class="font-bold">Label</span>
+                                        {{ if eq . site.Params.saturn6.label }}
+                                            <a href="{{ site.Params.saturn6.releasesUrl }}" class="hover:underline">{{ . }}</a>
+                                        {{ else }}
+                                            <span>{{ . }}</span>
+                                        {{ end }}
+                                    </div>
+                                {{ end }}
                             </div>
                             <div class="shadow-sm-hard">
                                 <a href="{{ .Params.landingPageUrl }}" class="inline-block px-6 py-2 mb-4 md:mb-0 mt-4 md:mr-2 font-button font-bold text-2xl text-white uppercase bg-highlight 

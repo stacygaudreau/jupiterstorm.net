@@ -1,0 +1,3 @@
+{{- /* 1200x630 image for link previews. share.png is a screengrab of the homepage hero,
+       so take a new one if the illustration or logo changes */ -}}
+{{- return (resources.Get "img/share.png").Process "fill 1200x630 jpg q85" -}}

@@ -10,6 +10,7 @@ remix: false    # true if it is a remix
 remixArtist: '' # name of artist that was remixed
 releaseType: 'EP'      # single/EP/LP
 tracks: ['Lifeforms (Original Mix)', 'Lifeforms (Flowki Remix)']      # tracklist if not single
+label: 'Saturn6 Records' # name of label
 landingPageUrl: 'https://music.jupiterstorm.net/lfms.OWE'
 ---
 

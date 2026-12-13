@@ -1,22 +1,36 @@
 baseURL = 'https://jupiterstorm.net'
 locale = 'en-us'
-title = 'Jupiter Storm | Psytrance Musician'
+title = 'Jupiter Storm | Trance Artist & Producer | Official Site'
 disableKinds = ['taxonomy', 'term', 'RSS']
 enableRobotsTXT = true
 
 [params]
   siteName = 'Jupiter Storm'      # used in page titles
-  shareImage = '/img/jupiter-storm.png' # opengraph image
+  # artist profiles, for google's structured data (_partials/schema.html)
+  profiles = [
+    'https://open.spotify.com/artist/4Wz4dayuSlqi2mlNvlNpyv',
+    'https://music.apple.com/artist/jupiter-storm/1527354623',
+    'https://www.beatport.com/artist/jupiter-storm/1466653',
+    'https://soundcloud.com/jupiterstorm_psy',
+    'https://instagram.com/jupiterstorm_music',
+    'https://www.facebook.com/jupiterstorm.music',
+  ]
+
+# artists and releases that link to saturn6records.com
+[params.saturn6]
+  label = 'Saturn6 Records'
+  releasesUrl = 'https://saturn6records.com/releases/'
+  # %s is the artist's folder name. change to '/artists/%s/' once they have their own pages
+  artistUrl = 'https://saturn6records.com/artists/#%s'
+  artists = ['Flowki', 'LOANA', 'Sonic Arps', 'TekWan']
 
 [params.umami]
   enabled = true
-  # umami cloud
-  src = "https://us.umami.is/script.js"   # or the region-specific script URL
+  # self-hosted umami
+  src = "https://pulse.sat6.io/script.js"
   websiteId = "ab54124e-ca30-40be-a4d6-e161436130a8"
-  # # (optional settings)
+  # (optional settings)
   # dataDomains = "example.com,www.example.com"
-  # autoTrack = true
-  # outboundLinks = true
   # respectDNT = true
 
 [build]

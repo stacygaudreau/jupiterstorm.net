@@ -1,12 +1,12 @@
 <section class="mt-30 md:mt-36">
     <header class="flex gap-4 md:gap-8 sm:pt-8 justify-center items-center font-heading">
         <div class="chevron-left-sm sm:chevron-left"></div>
-        <h1 class="text-5xl sm:text-6xl text-white uppercase text-center select-none">Latest Releases</h1>
+        <h2 class="text-5xl sm:text-6xl text-white uppercase text-center select-none">Latest Releases</h2>
         <div class="chevron-right-sm sm:chevron-right"></div>
     </header>
     <!-- RELEASE GRID -->
     <div class="flex flex-wrap gap-8 sm:gap-10 justify-center py-8 md:mt-4 max-w-280">
-        {{ range (where .Site.Pages "Type" "release") }}
+        {{ range first 6 (where .Site.Pages "Type" "release") }}
         <a href="{{ .Params.landingPageUrl }}" class="hover:outline-2 hover:outline-highlight">
             <div class="flex flex-col shadow-sm-hard">
                 <div class="aspect-square bg-bg-3 w-75">
