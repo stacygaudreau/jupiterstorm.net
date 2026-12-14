@@ -1,0 +1,20 @@
+{{- /* a release's cover, linked to its page. takes the page, or (dict "page" <page> "label" true) to put its
+       name below the cover, as in every release grid but the homepage's */ -}}
+{{- $page := . -}}
+{{- $label := false -}}
+{{- if reflect.IsMap . }}{{ $page = .page }}{{ $label = .label }}{{ end -}}
+{{- with $page -}}
+<a href="{{ .RelPermalink }}" class="group w-75 flex flex-col">
+    <div class="flex flex-col shadow-sm-hard group-hover:outline-2 group-hover:outline-highlight">
+        <div class="aspect-square bg-bg-3 w-75 relative">
+            {{ partial "coming_soon_badge.html" .Params.releaseDate }}
+            {{ partial "card_img.html" (dict "page" . "match" "images/cover*.*" "alt" (printf "%s album art" (partial "release_name.html" .))) }}
+        </div>
+    </div>
+    {{- if $label }}
+    <p class="mt-3 font-body text-2xl leading-tight tracking-wide text-near-white/96 text-glow uppercase text-center text-balance group-hover:text-highlight transition-colors">
+        {{- partial "release_name.html" . -}}
+    </p>
+    {{- end }}
+</a>
+{{- end -}}

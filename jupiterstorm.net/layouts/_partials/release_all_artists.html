@@ -1,0 +1,5 @@
+{{- /* everyone credited on a release: its base artists, then the featured or remix artist */ -}}
+{{- $all := .Params.baseArtists -}}
+{{- with .Params.featuredArtist }}{{ $all = $all | append . }}{{ end -}}
+{{- with .Params.remixArtist }}{{ $all = $all | append . }}{{ end -}}
+{{- return uniq $all -}}

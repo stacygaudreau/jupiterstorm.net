@@ -1,9 +1,9 @@
-{{- /* a release's artist names. artists listed in [params.saturn6] link to their saturn6 page */ -}}
-{{- range $i, $name := split . "," -}}
-  {{- $name = strings.TrimSpace $name -}}
-  {{- if $i }}, {{ end -}}
+{{- /* artist names (a list), separated by dots. artists listed in [params.saturn6] link to their saturn6 page
+       usage: partial "artist_links.html" .Params.baseArtists, or (slice "Name") for one */ -}}
+{{- range $i, $name := . -}}
+  {{- if $i }} <span class="mx-1" aria-hidden="true">&middot;</span> {{ end -}}
   {{- if in site.Params.saturn6.artists $name -}}
-    <a href="{{ printf site.Params.saturn6.artistUrl (urlize $name) }}" class="hover:text-white hover:underline">{{ $name }}</a>
+    <a href="{{ printf site.Params.saturn6.artistUrl (urlize $name) }}" class="hover:text-highlight transition-colors">{{ $name }}</a>
   {{- else -}}
     {{ $name }}
   {{- end -}}

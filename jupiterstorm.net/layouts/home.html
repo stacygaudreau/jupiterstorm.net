@@ -2,13 +2,13 @@
 <!-- HERO CONTENT -->
 <header class="flex flex-col items-center ">
     <!-- LOGO -->
-    <h1 class="mt-42 md:mt-32 mx-4 w-82 md:w-110 lg:w-124">
-        <a href="/" aria-label="Jupiter Storm">
+    <h1 class="hero-scale mt-42 md:mt-32 mx-4 w-82 md:w-110 lg:w-124">
+        <a href="/" id="heroLogo" aria-label="Jupiter Storm">
             <img src="/img/logo.svg" alt="Jupiter Storm" class="w-full h-auto select-none">
         </a>
     </h1>
     <!-- CTA -->
-    <div class="mt-16 font-button uppercase text-2xl">
+    <div class="mt-16 font-button uppercase text-2xl lg:text-3xl">
         <div class="shadow-sm-hard">
             <a href="#contact" class="inline-block px-6 py-3 font-bold text-white bg-highlight 
                                 hover:bg-highlight-2 transition btn-trapezoid select-none">
@@ -27,7 +27,8 @@
         <h2 class="text-5xl md:text-5xl text-gray-300 font-normal uppercase text-center select-none">{{ .Params.titleText | safeHTML }}</h2>
         <div class="chevron-right-sm sm:chevron-right"></div>
     </header>
-    <div class="max-w-225 font-display text-xl text-white mt-4 mb-8 text-center mx-8">
+    {{/*  same text style as a release page's description  */}}
+    <div class="max-w-225 text-gray-300 text-[1.625rem]/8 space-y-2 mt-4 mb-8 text-center mx-8">
         {{ .Content }}
     </div>
     {{ end }}

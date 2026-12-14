@@ -3,6 +3,10 @@ locale = 'en-us'
 title = 'Jupiter Storm | Trance Artist & Producer | Official Site'
 disableKinds = ['taxonomy', 'term', 'RSS']
 enableRobotsTXT = true
+# sitemap <lastmod> dates come from each page's last git commit, so search engines see when a page changed
+enableGitInfo = true
+[frontmatter]
+  lastmod = [':git', 'lastmod', 'date']
 
 [params]
   siteName = 'Jupiter Storm'      # used in page titles
@@ -14,14 +18,18 @@ enableRobotsTXT = true
     'https://soundcloud.com/jupiterstorm_psy',
     'https://instagram.com/jupiterstorm_music',
     'https://www.facebook.com/jupiterstorm.music',
+    'https://saturn6records.com/artists/jupiter-storm/',
   ]
 
 # artists and releases that link to saturn6records.com
 [params.saturn6]
   label = 'Saturn6 Records'
   releasesUrl = 'https://saturn6records.com/releases/'
-  # %s is the artist's folder name. change to '/artists/%s/' once they have their own pages
-  artistUrl = 'https://saturn6records.com/artists/#%s'
+  # %s is the artist's folder name: their page on saturn6 (deploy saturn6 first, so these exist)
+  artistUrl = 'https://saturn6records.com/artists/%s/'
+  # %s is the release's folder name, the same on both sites. saturn6 releases link here, and their
+  # pages here name it as the canonical (main) copy
+  releaseUrl = 'https://saturn6records.com/releases/%s/'
   artists = ['Flowki', 'LOANA', 'Sonic Arps', 'TekWan']
 
 [params.umami]
@@ -53,14 +61,13 @@ enableRobotsTXT = true
 
 [security]
   [security.exec]
-    allow = ['^dart-sass-embedded$', '^go$', '^npx$', '^postcss$', '^tailwindcss$', '^node$']
+    allow = ['^dart-sass-embedded$', '^go$', '^npx$', '^postcss$', '^tailwindcss$', '^node$', '^git$']
 
-# releases are only shown in the lists, so don't build (or put in the sitemap)
-# a page for each one, and only publish the resized images that get used
+# each release gets its own page (layouts/release/page.html), but only the resized images that get
+# used are published, not the full-size covers
 [[cascade]]
   [cascade.target]
     kind = 'page'
     path = '/releases/**'
   [cascade.build]
-    render = 'never'
     publishResources = false

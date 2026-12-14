@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- scroll-pt: links to a spot on a page (#about, #contact) stop below the fixed nav; matches #navBg's height in nav.html -->
+<html lang="en" class="scroll-pt-28 md:scroll-pt-32">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,29 +10,37 @@
     {{ partial "schema.html" . }}
     {{ partial "css.html" . }}
 </head>
-<body class="flex flex-col bg-bg-1 w-full">
+<body class="relative flex flex-col bg-bg-1 w-full">
     <!-- BG & GRADIENT-->
+    <!-- the illustrations fade to the page background on an eased curve that turns solid just before their
+         bottom edge, so the edge doesn't show as a line -->
     {{ $bgMobile := (resources.Get "img/hero-bg-sm.jpg").Process "resize 1200x webp q80" }}
     {{ $bgDesktop := (resources.Get "img/hero-bg.png").Process "webp q85" }}
     <!-- mobile bg -->
-    <div class="block lg:hidden absolute top-0 left-0 w-full h-173 -z-10 bg-center bg-cover bg-no-repeat"
-        style="background-image: linear-gradient(to bottom, #0d0d1f9a 0%,  rgba(0, 0, 0, 0) 25%, 
-                rgba(0, 0, 0, 0) 45%, #0D0D1F 100%), url('{{ $bgMobile.RelPermalink }}');">
+    <div class="hero-scale block lg:hidden absolute top-0 left-0 w-full h-173 -z-10 bg-center bg-cover bg-no-repeat"
+        style="background-image: linear-gradient(to bottom, #0d0d1f9a 0%,  rgba(0, 0, 0, 0) 25%,
+                rgba(13, 13, 31, 0) 45%, rgba(13, 13, 31, 0.3) 60%, rgba(13, 13, 31, 0.6) 72%,
+                rgba(13, 13, 31, 0.85) 83%, rgba(13, 13, 31, 0.97) 91%, #0D0D1F 96%), url('{{ $bgMobile.RelPermalink }}');">
 
     </div>
     <!-- desktop bg -->
-    <div class="hidden lg:block absolute top-0 left-0 w-full h-[100dvh] -z-10 bg-center bg-cover bg-no-repeat"
+    <div class="hero-scale hidden lg:block absolute top-0 left-0 w-full h-[100dvh] -z-10 bg-center bg-cover bg-no-repeat"
     style="background-image: linear-gradient(to bottom, #0d0d1f80 0%, rgba(0, 0, 0, 0) 10%,
-         rgba(0, 0, 0, 0) 30%, #0D0D1F 100%), url('{{ $bgDesktop.RelPermalink }}');">
+         rgba(13, 13, 31, 0) 30%, rgba(13, 13, 31, 0.3) 50%, rgba(13, 13, 31, 0.6) 65%,
+         rgba(13, 13, 31, 0.85) 79%, rgba(13, 13, 31, 0.97) 89%, #0D0D1F 95%), url('{{ $bgDesktop.RelPermalink }}');">
     </div>
     {{ if not .IsHome }}
-        <!-- extra dark gradient when not on home page -->
-        <div class="absolute top-0 left-0 w-full h-[100dvh] -z-10 bg-center bg-cover bg-no-repeat"
-        style="background-image: linear-gradient(to bottom, #0d0d1f80 0%, #0D0D1F 70%, #0D0D1F 100%);">
+        <!-- extra dark gradient when not on home page. it stays fairly see-through down to about where the
+             first cover starts (40% of the screen height), then darkens to solid by 80%. at least as tall as the
+             mobile illustration so it can't show again below it on short screens -->
+        <div class="hero-scale absolute top-0 left-0 w-full h-[100dvh] min-h-173 lg:min-h-0 -z-10 bg-center bg-cover bg-no-repeat"
+        style="background-image: linear-gradient(to bottom, #0d0d1f80 0, #0d0d1f73 40dvh, #0d0d1fb3 55dvh, #0d0d1fe6 67dvh, #0d0d1ffa 76dvh, #0D0D1F 82dvh, #0D0D1F 100%);">
         </div>
     {{ end }}
+    <!-- STARFIELD: over the hero art and gradients, under the content (see .starfield in main.css) -->
+    <div class="starfield absolute inset-0 -z-10 pointer-events-none" aria-hidden="true"></div>
     <!-- NAV -->
-    {{ partial "nav.html"}}
+    {{ partial "nav.html" . }}
     <!-- MAIN CONTENT -->
     <main class="relative z-10 mx-4 md:mx-16 lg:mx-32 self-center max-w-360" id="main">
         <!-- CONTENT -->

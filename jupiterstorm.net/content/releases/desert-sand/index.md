@@ -3,11 +3,10 @@ type: 'release'
 date: '2026-04-01T00:00:00-00:00' # publish date
 draft: false
 releaseDate: '2026-04-21T00:00:00-00:00' # release date
-title: 'Desert Sand' # track title
-artist: 'Jupiter Storm' # artist(s)
-contrib: []     # list of contributing artists (if any)
-remix: false    # true if it is a remix
-remixArtist: '' # name of artist that was remixed
+title: 'Desert Sand' # track name
+baseArtists: ['Jupiter Storm'] # original artist(s)
+featuredArtist: '' # featured artist, for a "featuring" release (shown as FEATURING <ARTIST>)
+remixArtist: '' # remix artist, for a remix (shown as <ARTIST> REMIX)
 releaseType: 'single'      # single/EP/LP
 tracks: []      # tracklist if not single
 label: 'Saturn6 Records' # name of label

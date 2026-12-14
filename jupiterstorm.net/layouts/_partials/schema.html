@@ -1,4 +1,4 @@
-{{- /* structured data: tells google which jupiter storm this is */ -}}
+{{- /* structured data: tells google which jupiter storm this is, and what each release is */ -}}
 {{- if .IsHome -}}
 {{- $about := site.GetPage "about.md" -}}
 {{- $image := partial "share_image.html" . -}}
@@ -18,4 +18,42 @@
 -}}
 {{- $website := dict "@type" "WebSite" "name" site.Params.siteName "url" site.Home.Permalink "about" (dict "@id" $id) -}}
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice $artist $website) | jsonify | safeJS }}</script>
+{{- else if and .IsPage (eq .Type "release") -}}
+{{- /* a release: base and featured artists are its artists; a remixer is a contributor */ -}}
+{{- $artists := slice -}}
+{{- range .Params.baseArtists | append (.Params.featuredArtist | default slice) -}}
+  {{- $artists = $artists | append (partial "schema_artist.html" .) -}}
+{{- end -}}
+{{- $name := partial "release_name.html" . -}}
+{{- $tracks := slice -}}
+{{- range $i, $track := (.Params.tracks | default (slice $name)) -}}
+  {{- $tracks = $tracks | append (dict "@type" "MusicRecording" "position" (add $i 1) "name" $track) -}}
+{{- end -}}
+{{- $types := dict "Single" "SingleRelease" "EP" "EPRelease" "Album" "AlbumRelease" -}}
+{{- $date := time.Format "2006-01-02" (time.AsTime .Params.releaseDate) -}}
+{{- $release := dict "@type" "MusicRelease" "name" $name "datePublished" $date -}}
+{{- with .Params.label }}{{ $release = merge $release (dict "recordLabel" (dict "@type" "Organization" "name" .)) }}{{ end -}}
+{{- $album := dict "@type" "MusicAlbum" "@id" (printf "%s#release" .Permalink) "name" $name "url" .Permalink
+  "description" (.Content | plainify | htmlUnescape | strings.TrimSpace)
+  "image" ((.Resources.GetMatch "images/cover*.*").Process "fill 1200x1200 center jpg q85").Permalink
+  "datePublished" $date
+  "genre" "Trance"
+  "byArtist" $artists
+  "albumReleaseType" (printf "https://schema.org/%s" (index $types (partial "release_type.html" .)))
+  "numTracks" (len $tracks)
+  "track" $tracks
+  "albumRelease" $release -}}
+{{- with .Params.remixArtist }}{{ $album = merge $album (dict "albumProductionType" "https://schema.org/RemixAlbum" "contributor" (partial "schema_artist.html" .)) }}{{ end -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice $album) | jsonify | safeJS }}</script>
+{{- else if eq .Kind "section" -}}
+{{- /* the releases list: points to each release's page (a saturn6 release's main copy is on saturn6records.com) */ -}}
+{{- $items := slice -}}
+{{- range $i, $p := where site.Pages "Type" "release" -}}
+  {{- $url := $p.Permalink -}}
+  {{- if eq $p.Params.label site.Params.saturn6.label }}{{ $url = printf site.Params.saturn6.releaseUrl $p.File.ContentBaseName }}{{ end -}}
+  {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "url" $url "name" (partial "release_name.html" $p)) -}}
+{{- end -}}
+{{- with $items -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "ItemList" "name" $.Title "url" $.Permalink "itemListElement" . | jsonify | safeJS }}</script>
+{{- end -}}
 {{- end -}}

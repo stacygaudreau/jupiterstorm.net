@@ -1,3 +1,12 @@
-{{- /* 1200x630 image for link previews. share.png is a screengrab of the homepage hero,
-       so take a new one if the illustration or logo changes */ -}}
-{{- return (resources.Get "img/share.png").Process "fill 1200x630 jpg q85" -}}
+{{- /* image for link previews, always 1200x630 (the 1.91:1 that link previews expect): a release's cover,
+       whole and centred over a blurred, darkened copy of itself, or the site's image.
+       share.png is a screengrab of the homepage hero, so take a new one if the illustration or logo changes */ -}}
+{{- $image := (resources.Get "img/share.png").Process "fill 1200x630 jpg q85" -}}
+{{- if eq .Type "release" -}}
+  {{- with .Resources.GetMatch "images/cover*.*" -}}
+    {{- $bg := .Process "fill 1200x630 center jpg q85" | images.Filter (images.GaussianBlur 24) (images.Brightness -35) -}}
+    {{- $fg := .Process "fill 550x550 center" -}}
+    {{- $image = $bg | images.Filter (images.Overlay $fg 325 40) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $image -}}

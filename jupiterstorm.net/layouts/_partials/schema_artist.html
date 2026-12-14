@@ -1,0 +1,9 @@
+{{- /* an artist's MusicGroup for structured data, by name: jupiter storm points at the homepage's artist,
+       saturn6 artists at their saturn6 page */ -}}
+{{- $artist := dict "@type" "MusicGroup" "name" . -}}
+{{- if eq . site.Params.siteName -}}
+  {{- $artist = merge $artist (dict "@id" (printf "%s#artist" site.Home.Permalink) "url" site.Home.Permalink) -}}
+{{- else if in site.Params.saturn6.artists . -}}
+  {{- $artist = merge $artist (dict "url" (printf site.Params.saturn6.artistUrl (urlize .))) -}}
+{{- end -}}
+{{- return $artist -}}

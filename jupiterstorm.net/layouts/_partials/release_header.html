@@ -1,0 +1,49 @@
+{{- /* the "release header": the release's full name, in one or more lines stacked above its cover.
+       which lines show, and in what order, depends on the release's case (release_case.html):
+         solo / collab:    base artist(s), track name
+         featuring:        base artist(s), track name, FEATURING <ARTIST>
+         remix:            base artist(s), track name, <ARTIST> REMIX
+       the base artist line is left out when it's only the site's own artist (on jupiter storm, whose big logo
+       is right above it). either way the h1's text still reads as the full name for search engines and screen
+       readers ("Jupiter Storm - Desert Sand (TekWan Remix)"): hidden (sr-only) text fills in what isn't shown */ -}}
+{{- $case := partial "release_case.html" . -}}
+{{- $base := .Params.baseArtists -}}
+{{- $showBase := not (and (eq (len $base) 1) (eq (index $base 0) site.Params.siteName)) -}}
+{{- /* the space between lines is set only by the artist line's bottom margin and the credit line's top margin
+       (the same value: figma 12px, scaled), so it's the same whichever lines show */ -}}
+{{- /* solo and collab releases (no credit line) show the track name larger. text sizes are tailwind's
+       standard stops per breakpoint, nearest to stacy's figma sizes (scaled from the 278px frame), or a
+       custom rem value where the nearest stop would look noticeably different */ -}}
+{{- $largeName := in (slice "solo" "collab") $case -}}
+<header class="release-header hero-unscale flex flex-col items-center font-heading" data-release-case="{{ $case }}">
+    <h1 class="flex flex-col items-center text-center">
+        {{- if $showBase }}
+        <span class="release-header-artists mb-2 md:mb-3 lg:mb-4 font-dense text-[1.35rem] md:text-3xl lg:text-[2.5rem] leading-none tracking-widest text-near-white text-glow uppercase">{{ partial "artist_links.html" $base }}</span>
+        {{- else }}
+        <span class="sr-only">{{ delimit $base ", " " and " }}</span>
+        {{- end }}
+        <span class="sr-only"> - </span>
+        <span class="release-header-name font-dense {{ cond $largeName "text-[3.375rem] md:text-[5.6rem] lg:text-[6.85rem]" "text-[2.78rem] md:text-7xl lg:text-8xl" }} leading-none tracking-widest text-white text-glow uppercase text-balance">{{ .Title }}</span>
+        {{- with .Params.remixArtist }}
+        <span class="sr-only"> (</span>
+        {{- /* no whitespace inside the brackets, so the text reads "(TekWan Remix)" */ -}}
+        <span class="release-header-credit mt-2 md:mt-3 lg:mt-4 flex items-center gap-[0.5em] font-dense text-lg md:text-2xl lg:text-4xl leading-none tracking-[0.27em] text-soft-white text-glow uppercase">
+            {{- partial "release_header_glyph.html" "left" -}}
+            <span>{{ partial "artist_links.html" (slice .) }} Remix</span>
+            {{- partial "release_header_glyph.html" "right" -}}
+        </span>
+        {{- "" -}}
+        <span class="sr-only">)</span>
+        {{- else }}{{ with $.Params.featuredArtist }}
+        <span class="sr-only"> (</span>
+        {{- /* no whitespace inside the brackets, so the text reads "(TekWan Remix)" */ -}}
+        <span class="release-header-credit mt-2 md:mt-3 lg:mt-4 flex items-center gap-[0.5em] font-dense text-lg md:text-2xl lg:text-4xl leading-none tracking-[0.27em] text-soft-white text-glow uppercase">
+            {{- partial "release_header_glyph.html" "left" -}}
+            <span>Featuring {{ partial "artist_links.html" (slice .) }}</span>
+            {{- partial "release_header_glyph.html" "right" -}}
+        </span>
+        {{- "" -}}
+        <span class="sr-only">)</span>
+        {{- end }}{{ end }}
+    </h1>
+</header>

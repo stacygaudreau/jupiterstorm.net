@@ -1,0 +1,13 @@
+{{- /* "coming soon" badge, over the top left corner of a release cover. absolutely positioned, so it
+       takes no space.
+       only output for releases still to come when the site is built, so released covers never get it
+       (and nothing changes when main.js would remove it); main.js still removes any that pass between builds.
+       usage, inside the cover's positioned (relative) box: partial "coming_soon_badge.html" .Params.releaseDate */ -}}
+{{- with . -}}
+{{- if (time.AsTime .).After now -}}
+<div class="coming-soon absolute top-4 left-4 bg-highlight-2 px-2 text-base opacity-75 font-heading font-bold select-none"
+    data-release-date="{{ . }}">
+    COMING SOON!
+</div>
+{{- end -}}
+{{- end -}}

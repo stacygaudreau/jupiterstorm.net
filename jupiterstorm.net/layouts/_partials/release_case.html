@@ -1,0 +1,14 @@
+{{- /* which of the 4 release layouts a release uses, worked out from its artist fields:
+       "remix"     - remixArtist is set: baseArtists' track, remixed by remixArtist
+       "featuring" - featuredArtist is set: baseArtists' track, featuring featuredArtist
+       "collab"    - more than one of baseArtists
+       "solo"      - one of baseArtists, original track */ -}}
+{{- $case := "solo" -}}
+{{- if .Params.remixArtist -}}
+  {{- $case = "remix" -}}
+{{- else if .Params.featuredArtist -}}
+  {{- $case = "featuring" -}}
+{{- else if gt (len .Params.baseArtists) 1 -}}
+  {{- $case = "collab" -}}
+{{- end -}}
+{{- return $case -}}

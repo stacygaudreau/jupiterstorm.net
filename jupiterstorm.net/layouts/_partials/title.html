@@ -5,4 +5,10 @@
 {{- if eq .Kind "404" -}}
   {{- $title = "Page Not Found" -}}
 {{- end -}}
+{{- /* a release names its artists, unless it's only jupiter storm's (the site name follows anyway) */ -}}
+{{- if eq .Type "release" -}}
+  {{- $title = partial "release_name.html" . -}}
+  {{- $artists := partial "release_artists.html" . -}}
+  {{- if ne $artists .Site.Params.siteName }}{{ $title = printf "%s by %s" $title $artists }}{{ end -}}
+{{- end -}}
 {{- return printf "%s | %s" $title .Site.Params.siteName -}}

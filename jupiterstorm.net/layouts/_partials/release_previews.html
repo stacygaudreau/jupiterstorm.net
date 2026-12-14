@@ -1,26 +1,13 @@
-<section class="mt-30 md:mt-36">
-    <header class="flex gap-4 md:gap-8 sm:pt-8 justify-center items-center font-heading">
+<section>
+    <header class="hero-scale mt-30 md:mt-36 flex gap-4 md:gap-8 sm:pt-8 justify-center items-center font-heading">
         <div class="chevron-left-sm sm:chevron-left"></div>
         <h2 class="text-5xl sm:text-6xl text-white uppercase text-center select-none">Latest Releases</h2>
         <div class="chevron-right-sm sm:chevron-right"></div>
     </header>
     <!-- RELEASE GRID -->
-    <div class="flex flex-wrap gap-8 sm:gap-10 justify-center py-8 md:mt-4 max-w-280">
+    <div class="flex flex-wrap gap-8 sm:gap-10 items-end justify-center py-8 md:mt-4 max-w-280">
         {{ range first 6 (where .Site.Pages "Type" "release") }}
-        <a href="{{ .Params.landingPageUrl }}" class="hover:outline-2 hover:outline-highlight">
-            <div class="flex flex-col shadow-sm-hard">
-                <div class="aspect-square bg-bg-3 w-75">
-                    {{/*  mobile: 300px md+: 224px  */}}
-                    {{ with .Params.releaseDate }}
-                        <div class="coming-soon absolute bottom-4 left-4 bg-highlight-2 px-2 text-lg opacity-75 rounded-xs font-heading font-bold"
-                            data-release-date="{{ . }}">
-                            COMING SOON!
-                        </div>
-                    {{ end }}
-                    {{ partial "card_img.html" (dict "page" . "match" "images/cover*.*" "alt" (printf "%s album art" .Title)) }}
-                </div> 
-            </div>
-        </a>
+            {{ partial "release_tile.html" . }}
         {{ end }}
     </div>
 </section>

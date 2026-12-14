@@ -1,0 +1,9 @@
+{{- /* usage: partial "all_releases_btn.html" (dict "margin" "...") ; margin defaults to my-24 */ -}}
+<div class="{{ .margin | default "my-24" }} font-button uppercase self-center text-2xl lg:text-3xl text-center">
+    <div class="shadow-sm-hard">
+        <a href="/releases" class="inline-block px-6 py-3 font-bold text-white bg-highlight 
+                            hover:bg-highlight-2 transition btn-trapezoid select-none">
+            All Releases
+        </a>
+    </div>
+</div>

@@ -1,13 +1,20 @@
 <nav>
-    <button id="menuBtn" class="focus:outline-none fixed top-4 left-4 md:top-8 md:left-8 z-30 transition-opacity duration-300">
+    <!-- dark gradient behind the nav row, shown by main.js once the page is scrolled -->
+    <div id="navBg" class="fixed z-20 top-0 inset-x-0 h-28 md:h-32 bg-linear-to-b from-bg-1/80 via-bg-1/65 via-50% to-transparent pointer-events-none opacity-0 transition-opacity duration-300"></div>
+    <!-- small logo, top left: centred on the menu button, about half its height, a little further in from the edge. hidden until
+         main.js shows it, once the big logo in the hero (#heroLogo) has scrolled up past the nav row -->
+    <a href="/" id="navLogo" aria-label="Jupiter Storm" tabindex="-1" class="fixed z-30 top-3 left-4 md:top-6 md:left-7 h-[42px] flex items-center opacity-0 pointer-events-none transition-opacity duration-300">
+        <img src="/img/logo-white.svg" alt="Jupiter Storm" width="52" height="23" class="h-[23px] w-auto select-none">
+    </a>
+    <button id="menuBtn" class="focus:outline-none fixed top-3 right-3 md:top-6 md:right-6 z-30 transition-opacity duration-300">
         <img src="/img/i-menu.svg" alt="menu button" srcset="">
     </button>
-    <menu id="menuOverlay" class="fixed top-0 left-0 md:top-7 md:left-7 z-20 w-full h-120 md:w-50 md:h-100 bg-bg-4 text-white flex flex-col justify-center items-center
+    <menu id="menuOverlay" class="fixed top-0 right-0 md:top-5 md:right-5 z-20 w-full h-120 md:w-50 md:h-100 bg-bg-4 text-white flex flex-col justify-center items-center
                                   gap-6 sm:gap-4 text-4xl md:text-3xl transition-opacity duration-100 shadow-sm-hard opacity-0 hidden">
-        <a href="/" class="hover:underline uppercase font-heading font-bold select-none">Home</a>
-        <a href="/releases" class="hover:underline uppercase font-heading font-bold select-none">Releases</a>
-        <!--<a href="#feed" class="hover:underline uppercase font-heading font-bold">Feed</a>-->
-        <a href="/#about" class="hover:underline uppercase font-heading font-bold select-none">About</a>
-        <a href="/#contact" class="hover:underline uppercase font-heading font-bold select-none">Contact</a>
+        <a href="/" class="hover:text-highlight transition-colors uppercase font-heading font-bold select-none">Home</a>
+        <a href="/releases" class="hover:text-highlight transition-colors uppercase font-heading font-bold select-none">Releases</a>
+        <!--<a href="#feed" class="hover:text-highlight transition-colors uppercase font-heading font-bold">Feed</a>-->
+        <a href="/#about" class="hover:text-highlight transition-colors uppercase font-heading font-bold select-none">About</a>
+        <a href="/#contact" class="hover:text-highlight transition-colors uppercase font-heading font-bold select-none">Contact</a>
     </menu>
 </nav>

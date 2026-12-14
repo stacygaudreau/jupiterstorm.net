@@ -1,0 +1,7 @@
+{{- /* a section heading between the pink chevrons, as on stream & follow, contact and about.
+       usage: partial "section_heading.html" "Tracklist" */ -}}
+<header class="flex gap-4 md:gap-8 pt-8 justify-center items-center font-heading">
+    <div class="chevron-left-sm sm:chevron-left"></div>
+    <h2 class="text-5xl text-gray-300 font-normal uppercase text-center select-none">{{ . }}</h2>
+    <div class="chevron-right-sm sm:chevron-right"></div>
+</header>

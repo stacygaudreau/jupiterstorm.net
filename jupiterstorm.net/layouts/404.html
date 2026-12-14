@@ -1,16 +1,18 @@
 {{ define "main" }}
 <!-- HERO CONTENT -->
-<header class="flex flex-col items-center ">
-    <!-- LOGO -->
-    <a href="/" aria-label="Jupiter Storm" class="mt-42 md:mt-32 mx-4 w-64 md:w-96 lg:w-124">
+<header class="hero-scale flex flex-col items-center ">
+    <!-- LOGO: jupiter storm is the only artist here, so inner pages keep the big logo above the title.
+         the small one in the nav (#navLogo) only shows once this has scrolled up past it -->
+    <a href="/" id="heroLogo" aria-label="Jupiter Storm" class="mt-42 md:mt-32 mx-4 w-64 md:w-96 lg:w-124">
         <img src="/img/logo-white.svg" alt="Jupiter Storm" class="w-full h-auto select-none">
     </a>
 </header>
-<section class="mt-16 md:mt-12 lg:mt-24 max-w-280">
-    <header class="flex gap-4 md:gap-8 sm:pt-8 justify-center items-center font-heading">
+<section class="max-w-280">
+    <header class="hero-scale mt-8 md:mt-12 lg:mt-24 flex gap-4 md:gap-8 sm:pt-8 justify-center items-center font-heading">
         <h1 class="text-5xl font-bold sm:text-6xl text-white uppercase text-center select-none">Page Not Found</h1>
     </header>
-    <p class="mt-8 mb-16 text-xl text-gray-300 text-center">
+    {{/*  body text, like the about text and release descriptions. mb-16 makes the usual 128px to stream & follow  */}}
+    <p class="mt-12 mb-16 mx-4 sm:mx-16 text-[1.625rem]/8 text-gray-300 text-center">
         Looks like this one drifted off into space. <a href="/" class="text-highlight hover:text-highlight-2 underline">Back to home</a>
     </p>
 </section>

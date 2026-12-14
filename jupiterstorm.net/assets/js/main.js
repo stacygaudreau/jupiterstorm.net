@@ -28,6 +28,11 @@ const openMenu = () => {
 const initMenu = () => {
     state.menuBtn = document.getElementById('menuBtn');
     state.menu = document.getElementById('menuOverlay');
+    // the dark gradient behind the nav row, shown once the page is scrolled
+    state.navBg = document.getElementById('navBg');
+    // the nav logo, which appears once the big logo in the hero (#heroLogo) has scrolled up past it
+    state.navLogo = document.getElementById('navLogo');
+    state.heroLogo = document.getElementById('heroLogo');
     menuBtn.addEventListener('click', () => {
         if (state.menuIsOpen)
             closeMenu();
@@ -57,24 +62,21 @@ window.addEventListener('DOMContentLoaded', (e) => {
     initCaptcha();
     initMenu();
     window.onscroll = scrollHandler;
+    window.addEventListener('resize', updateMenuButtonFromScroll);
 });
 
 const updateMenuButtonFromScroll= () => {
-    const OPACITY_IN_HERO = 50;
-    const HERO_SCROLL_THES = window.innerHeight;
-    const isScrolledInHero = () => scrollY > 2 && scrollY <= HERO_SCROLL_THES;
-    const isScrolledPastHero = () => scrollY > HERO_SCROLL_THES;
-    if (isScrolledInHero()) {
-        state.menuBtn.classList.remove('opacity-0', 'opacity-100', 'pointer-events-none', 'hidden');
-        state.menuBtn.classList.add(`opacity-${OPACITY_IN_HERO}`);
-    } else if (isScrolledPastHero()) {
-        state.menuBtn.classList.remove(`opacity-${OPACITY_IN_HERO}`, 'opacity-100', 'hidden');
-        state.menuBtn.classList.add('opacity-0', 'pointer-events-none');
-    } else {
-        setTimeout(() => state.menu.classList.add('hidden', 300));
-        state.menuBtn.classList.remove(`opacity-${OPACITY_IN_HERO}`, 'opacity-0', 'pointer-events-none');
-        state.menuBtn.classList.add('opacity-100');
-    }
+    // the menu button always stays, and the dark gradient behind it shows as soon as the page is
+    // scrolled. the nav logo only shows once the big logo in the hero has scrolled up past the nav row
+    const scrolled = scrollY > 2;
+    state.navBg.classList.toggle('opacity-0', !scrolled);
+    state.navBg.classList.toggle('opacity-100', scrolled);
+    const showLogo = !state.heroLogo
+        || state.heroLogo.getBoundingClientRect().bottom < state.menuBtn.getBoundingClientRect().bottom;
+    state.navLogo.classList.toggle('opacity-0', !showLogo);
+    state.navLogo.classList.toggle('pointer-events-none', !showLogo);
+    state.navLogo.classList.toggle('opacity-100', showLogo);
+    state.navLogo.tabIndex = showLogo ? 0 : -1;
 }
 
 
@@ -85,6 +87,9 @@ let state = {
     menuIsOpen: false,
     main: null,
     menuBtn: null,
+    navBg: null,
+    navLogo: null,
+    heroLogo: null,
 };
 
 const scrollHandler = () => {

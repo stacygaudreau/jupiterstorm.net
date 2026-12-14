@@ -1,0 +1,3 @@
+{{- /* releaseType (single/EP/LP, any case) as shown on the site: Single, EP or Album */ -}}
+{{- $type := lower .Params.releaseType -}}
+{{- return (index (dict "ep" "EP" "lp" "Album" "album" "Album") $type | default "Single") -}}

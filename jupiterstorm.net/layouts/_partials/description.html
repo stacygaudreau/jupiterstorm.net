@@ -1,0 +1,28 @@
+{{- /* a page's own description, or one made from the release's details and text, or the releases list's from
+       its release types and labels, or the site one (from about.md) */ -}}
+{{- $description := .Description -}}
+{{- if and (not $description) (eq .Type "release") -}}
+  {{- $type := partial "release_type.html" . -}}
+  {{- $intro := printf "%s by %s. %s" (partial "release_name.html" .) (partial "release_artists.html" .) $type -}}
+  {{- with .Params.label -}}
+    {{- $intro = printf "%s on %s" $intro . -}}
+  {{- end -}}
+  {{- $text := .Content | plainify | htmlUnescape | strings.TrimSpace -}}
+  {{- $description = printf "%s. %s" $intro $text | replaceRE `\s+` " " | truncate 160 -}}
+{{- end -}}
+{{- if and (not $description) (eq .Kind "section") (eq .Section "releases") -}}
+  {{- $plurals := dict "Single" "singles" "EP" "EPs" "Album" "albums" -}}
+  {{- $types := slice -}}
+  {{- $labels := slice -}}
+  {{- range where site.Pages "Type" "release" -}}
+    {{- $types = $types | append (index $plurals (partial "release_type.html" .)) -}}
+    {{- with .Params.label }}{{ $labels = $labels | append . }}{{ end -}}
+  {{- end -}}
+  {{- $description = printf "Every release from %s, newest first: trance %s on %s." site.Params.siteName (delimit (uniq $types) ", " " and ") (delimit (uniq $labels) ", " " and ") | truncate 160 -}}
+{{- end -}}
+{{- if not $description -}}
+  {{- with site.GetPage "about.md" -}}
+    {{- $description = .Description | default (.Content | plainify | htmlUnescape | strings.TrimSpace) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $description -}}

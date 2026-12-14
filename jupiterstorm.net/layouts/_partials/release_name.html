@@ -1,0 +1,11 @@
+{{- /* a release's full name, with its remix or featuring credit: "Desert Sand (TekWan Remix)",
+       "Open Your Eyes (feat. LOANA)" or just "Dreams". used for page titles, alt text and structured data */ -}}
+{{- $name := .Title -}}
+{{- with .Params.remixArtist -}}
+  {{- $name = printf "%s (%s Remix)" $name . -}}
+{{- else -}}
+  {{- with $.Params.featuredArtist -}}
+    {{- $name = printf "%s (feat. %s)" $name . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $name -}}

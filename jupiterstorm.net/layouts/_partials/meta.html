@@ -1,31 +1,52 @@
 {{/*  page description & opengraph/social sharing meta  */}}
-{{ $about := .Site.GetPage "about.md" }}
 {{ $title := partial "title.html" . }}
-{{ $description := .Description | default $about.Description | default ($about.Content | plainify | htmlUnescape | strings.TrimSpace) }}
+{{ $description := partial "description.html" . }}
 {{ $image := partial "share_image.html" . }}
+{{ $isRelease := eq .Type "release" }}
+{{/*  link previews show the site name on their own (og:site_name), so their title leaves it off, but a
+      release's always names its artists  */}}
+{{ $shareTitle := cond .IsHome $title (strings.TrimSuffix (printf " | %s" .Site.Params.siteName) $title) }}
+{{ if $isRelease }}{{ $shareTitle = printf "%s by %s" (partial "release_name.html" .) (partial "release_artists.html" .) }}{{ end }}
+{{ $imageAlt := cond $isRelease (printf "%s album art" (partial "release_name.html" .)) .Site.Params.siteName }}
 <meta name="description" content="{{ $description }}">
 {{ if or .Params.noindex (eq .Kind "404") }}
 <meta name="robots" content="noindex">
 {{ else }}
-<link rel="canonical" href="{{ .Permalink }}">
+{{/*  saturn6 releases are also on saturn6records.com, with the same text: name that copy as the main one  */}}
+{{ $canonical := .Permalink }}
+{{ if and $isRelease (eq .Params.label site.Params.saturn6.label) }}
+  {{ $canonical = printf site.Params.saturn6.releaseUrl .File.ContentBaseName }}
+{{ end }}
+<link rel="canonical" href="{{ $canonical }}">
 {{ end }}
 <!-- Open Graph / Facebook -->
-<meta property="og:type" content="website">
+<meta property="og:type" content="{{ cond $isRelease "music.album" "website" }}">
 <meta property="og:site_name" content="{{ .Site.Params.siteName }}">
+<meta property="og:locale" content="en_US">
 <meta property="og:url" content="{{ .Permalink }}">
-<meta property="og:title" content="{{ $title }}">
+<meta property="og:title" content="{{ $shareTitle }}">
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:image" content="{{ $image.Permalink }}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="{{ $image.Width }}">
 <meta property="og:image:height" content="{{ $image.Height }}">
-<meta property="og:image:alt" content="{{ .Site.Params.siteName }}">
+<meta property="og:image:alt" content="{{ $imageAlt }}">
+{{ if $isRelease }}
+<meta property="music:release_date" content="{{ time.Format "2006-01-02" (time.AsTime .Params.releaseDate) }}">
+{{ range .Params.baseArtists | append (.Params.featuredArtist | default slice) }}
+{{ if eq . site.Params.siteName }}
+<meta property="music:musician" content="{{ site.Home.Permalink }}">
+{{ else if in site.Params.saturn6.artists . }}
+<meta property="music:musician" content="{{ printf site.Params.saturn6.artistUrl (urlize .) }}">
+{{ end }}
+{{ end }}
+{{ end }}
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:title" content="{{ $shareTitle }}">
 <meta name="twitter:description" content="{{ $description }}">
 <meta name="twitter:image" content="{{ $image.Permalink }}">
-<meta name="twitter:image:alt" content="{{ .Site.Params.siteName }}">
+<meta name="twitter:image:alt" content="{{ $imageAlt }}">
 <!-- favicons -->
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
